@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mia Signora's Magical Calendar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffcce6, #ffe6f2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .profile-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid #ff99cc;
+            box-shadow: 0 0 20px rgba(255, 153, 204, 0.7);
+            margin-right: 20px;
+            background-image: url('https://iili.io/K6riNDu.md.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .title {
+            font-size: 3rem;
+            color: #ff66b2;
+            text-shadow: 3px 3px 0 #ffb3d9, 
+                         6px 6px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: rainbow 5s infinite linear;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ff66b2;
+            margin-bottom: 20px;
+        }
+        
+        .magic-light {
+            height: 10px;
+            width: 100%;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: colorChange 3s infinite alternate;
+        }
+        
+        .calendar-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .calendar {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .calendar-header button {
+            background: #ff99cc;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .calendar-header button:hover {
+            background: #ff66b2;
+            transform: scale(1.1);
+        }
+        
+        .calendar-header h2 {
+            color: #ff66b2;
+            font-size: 1.8rem;
+        }
+        
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .weekdays div {
+            padding: 10px;
+            font-weight: bold;
+            color: #ff66b2;
+        }
+        
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .day {
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #ffe6f2;
+            color: #ff66b2;
+            font-weight: bold;
+        }
+        
+        .day:hover {
+            background-color: #ffccdd;
+            transform: scale(1.05);
+        }
+        
+        .day.empty {
+            background-color: transparent;
+            cursor: default;
+        }
+        
+        .day.today {
+            background-color: #ff66b2;
+            color: white;
+            box-shadow: 0 0 10px #ff66b2;
+        }
+        
+        .day.first-day {
+            background-color: #ffccdd;
+            border: 2px dashed #ff66b2;
+        }
+        
+        .music-section {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .music-title {
+            color: #ff66b2;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .video-container {
+            width: 100%;
+            max-width: 560px;
+            height: 315px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .goals-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 102, 178, 0.5);
+            animation: popIn 0.5s;
+        }
+        
+        .modal-title {
+            color: #ff66b2;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .goals-list {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .goals-list li {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: #ffe6f2;
+            border-radius: 10px;
+            color: #ff66b2;
+        }
+        
+        .close-modal {
+            background-color: #ff66b2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            background-color: #ff3385;
+            transform: scale(1.05);
+        }
+        
+        @keyframes colorChange {
+            0% { background: #ff66b2; }
+            25% { background: #66ffb2; }
+            50% { background: #66b2ff; }
+            75% { background: #ffb266; }
+            100% { background: #b266ff; }
+        }
+        
+        @keyframes rainbow {
+            0% { color: #ff66b2; }
+            25% { color: #66ffb2; }
+            50% { color: #66b2ff; }
+            75% { color: #ffb266; }
+            100% { color: #b266ff; }
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .calendar-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .profile-container {
+                flex-direction: column;
+            }
+            
+            .profile-pic {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="profile-container">
+                <div class="profile-pic"></div>
+                <div>
+                    <h1 class="title">Mia Signora</h1>
+                    <p class="subtitle">Magical Goals Calendar</p>
+                </div>
+            </div>
+            <div class="magic-light"></div>
+        </div>
+        
+        <div class="calendar-container">
+            <div class="calendar">
+                <div class="calendar-header">
+                    <button id="prev-month">&lt;</button>
+                    <h2 id="current-month">October 2023</h2>
+                    <button id="next-month">&gt;</button>
+                </div>
+                
+                <div class="weekdays">
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                </div>
+                
+                <div class="days" id="calendar-days">
+                    <!-- Days will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="music-section">
+                <h2 class="music-title">Mia's Motivation Music</h2>
+                <div class="video-container">
+                    <iframe width="100%" height="100%" src="https://www.youtube.com/embed/JPmCSkuf_7E" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="goals-modal" id="goals-modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Mia's Monthly Goals</h2>
+            <ul class="goals-list">
+                <li>Fast and Pray to god almighty</li>
+                <li>Prospect everyday, tell them the basic benefit of your business</li>
+                <li>Create 2 fiverr account daily</li>
+                <li>Read motivational book in 15 minutes daily</li>
+                <li>Dress well</li>
+            </ul>
+            <button class="close-modal" id="close-modal">Got it!</button>
+        </div>
+    </div>
+
+    <script>
+        // Calendar functionality
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"];
+        
+        let currentDate = new Date();
+        let currentMonth = currentDate.getMonth();
+        let currentYear = currentDate.getFullYear();
+        
+        const calendarDays = document.getElementById('calendar-days');
+        const currentMonthElement = document.getElementById('current-month');
+        const prevMonthButton = document.getElementById('prev-month');
+        const nextMonthButton = document.getElementById('next-month');
+        const goalsModal = document.getElementById('goals-modal');
+        const closeModalButton = document.getElementById('close-modal');
+        
+        function renderCalendar() {
+            // Clear previous days
+            calendarDays.innerHTML = '';
+            
+            // Update current month display
+            currentMonthElement.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.classList.add('day', 'empty');
+                calendarDays.appendChild(emptyDay);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.classList.add('day');
+                dayElement.textContent = day;
+                
+                // Check if it's the first day of the month
+                if (day === 1) {
+                    dayElement.classList.add('first-day');
+                    dayElement.addEventListener('click', showGoalsModal);
+                }
+                
+                // Check if it's today
+                if (day === currentDate.getDate() && 
+                    currentMonth === currentDate.getMonth() && 
+                    currentYear === currentDate.getFullYear()) {
+                    dayElement.classList.add('today');
+                }
+                
+                calendarDays.appendChild(dayElement);
+            }
+        }
+        
+        function showGoalsModal() {
+            goalsModal.style.display = 'flex';
+        }
+        
+        function hideGoalsModal() {
+            goalsModal.style.display = 'none';
+        }
+        
+        // Event listeners for month navigation
+        prevMonthButton.addEventListener('click', () => {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        });
+        
+        nextMonthButton.addEventListener('click', () => {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        });
+        
+        // Event listener for closing modal
+        closeModalButton.addEventListener('click', hideGoalsModal);
+        
+        // Initialize calendar
+        renderCalendar();
+    </script>
+</body>
+</html>
